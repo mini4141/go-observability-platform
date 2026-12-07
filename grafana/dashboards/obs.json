@@ -1,0 +1,147 @@
+{
+ "uid": "obs",
+ "title": "Observability platform",
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "5s",
+ "time": {
+  "from": "now-15m",
+  "to": "now"
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "Monitored databases up",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 5
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "target_up",
+     "legendFormat": "{{target}}"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "timeseries",
+   "title": "Spans received per second",
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 9,
+    "h": 5
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "rate(collector_spans_received_total[1m])",
+     "legendFormat": "spans/s"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "timeseries",
+   "title": "API p95 latency (s)",
+   "gridPos": {
+    "x": 15,
+    "y": 0,
+    "w": 9,
+    "h": 5
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "prom"
+     },
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(api_request_duration_seconds_bucket[1m])))",
+     "legendFormat": "p95"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "table",
+   "title": "Recent spans (ClickHouse)",
+   "gridPos": {
+    "x": 0,
+    "y": 5,
+    "w": 24,
+    "h": 7
+   },
+   "datasource": {
+    "type": "grafana-clickhouse-datasource",
+    "uid": "ch"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "ch"
+     },
+     "editorType": "sql",
+     "format": 1,
+     "rawSql": "SELECT ts, service, name, round(duration_ms,2) AS duration_ms, trace_id FROM spans ORDER BY ts DESC LIMIT 15",
+     "queryType": "table"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "traces",
+   "title": "Latest trace through sampleapp, api and Postgres",
+   "gridPos": {
+    "x": 0,
+    "y": 12,
+    "w": 24,
+    "h": 10
+   },
+   "datasource": {
+    "type": "grafana-clickhouse-datasource",
+    "uid": "ch"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "grafana-clickhouse-datasource",
+      "uid": "ch"
+     },
+     "editorType": "sql",
+     "format": 3,
+     "rawSql": "SELECT trace_id AS traceID, span_id AS spanID, parent_span_id AS parentSpanID, service AS serviceName, name AS operationName, ts AS startTime, duration_ms AS duration FROM spans WHERE trace_id = (SELECT trace_id FROM spans WHERE service = 'api' ORDER BY ts DESC LIMIT 1) ORDER BY ts",
+     "queryType": "traces"
+    }
+   ]
+  }
+ ]
+}

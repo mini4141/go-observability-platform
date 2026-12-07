@@ -1,0 +1,5 @@
+{"time":"2026-12-07T04:37:17.642841162Z","level":"INFO","msg":"span received","service":"collector","trace_id":"6266d945f3e15d4ba4f98511b8f96f3e","span_id":"ba2748be3a2ff5aa","span_service":"api","span_name":"postgres.query services"}
+{"time":"2026-12-07T04:37:17.642851762Z","level":"INFO","msg":"span received","service":"collector","trace_id":"6266d945f3e15d4ba4f98511b8f96f3e","span_id":"5388df0bc88bceb2","span_service":"api","span_name":"GET"}
+{"time":"2026-12-07T04:37:18.620004264Z","level":"INFO","msg":"span received","service":"collector","trace_id":"6266d945f3e15d4ba4f98511b8f96f3e","span_id":"457f211b0d93f99b","span_service":"sampleapp","span_name":"GET"}
+{"time":"2026-12-07T04:37:18.620053464Z","level":"INFO","msg":"span received","service":"collector","trace_id":"6266d945f3e15d4ba4f98511b8f96f3e","span_id":"739dd88969eccfc3","span_service":"sampleapp","span_name":"GET /trigger"}
+{"time":"2026-12-07T04:37:18.620063564Z","level":"INFO","msg":"span received","service":"collector","trace_id":"6266d945f3e15d4ba4f98511b8f96f3e","span_id":"27b9f12ef3f323ac","span_service":"sampleapp","span_name":"sampleapp.call /v1/services"}

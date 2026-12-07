@@ -1,0 +1,26 @@
+# local state and generated files
+.local/
+.env
+*.log
+# build output and dependencies
+bin/
+dist/
+build/
+target/
+obj/
+.venv/
+.gradle/
+node_modules/
+__pycache__/
+# terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+infra/.terraform.lock.hcl.bak
+infra/lambda/*.zip
+# kube
+kubeconfig*
+*.pem
+*.key

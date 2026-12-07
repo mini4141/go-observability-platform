@@ -1,0 +1,60 @@
+[
+    {
+        "service": "mongodb",
+        "name": "target_objects",
+        "value": 3,
+        "ts": "2026-12-07T04:37:11.709Z"
+    },
+    {
+        "service": "mongodb",
+        "name": "target_up",
+        "value": 1,
+        "ts": "2026-12-07T04:37:11.709Z"
+    },
+    {
+        "service": "mysql",
+        "name": "target_objects",
+        "value": 329,
+        "ts": "2026-12-07T04:37:11.709Z"
+    },
+    {
+        "service": "mysql",
+        "name": "target_up",
+        "value": 1,
+        "ts": "2026-12-07T04:37:11.709Z"
+    },
+    {
+        "service": "mongodb",
+        "name": "target_objects",
+        "value": 3,
+        "ts": "2026-12-07T04:36:56.72Z"
+    },
+    {
+        "service": "mongodb",
+        "name": "target_up",
+        "value": 1,
+        "ts": "2026-12-07T04:36:56.72Z"
+    },
+    {
+        "service": "mysql",
+        "name": "target_objects",
+        "value": 329,
+        "ts": "2026-12-07T04:36:56.72Z"
+    },
+    {
+        "service": "mysql",
+        "name": "target_up",
+        "value": 1,
+        "ts": "2026-12-07T04:36:56.72Z"
+    },
+    {
+        "service": "mongodb",
+        "name": "target_objects",
+        "value": 3,
+        "ts": "2026-12-07T04:36:41.728Z"
+    },
+    {
+        "service": "mongodb",
+        "name": "target_up",
+        "value": 1,
+        "ts": "2026-12-07T04:36:41.728Z"

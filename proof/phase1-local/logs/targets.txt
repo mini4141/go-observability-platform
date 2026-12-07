@@ -1,0 +1,6 @@
+{"time":"2026-12-07T04:37:26.716075081Z","level":"INFO","msg":"target check","service":"collector","target":"mysql","up":true,"objects":329}
+{"time":"2026-12-07T04:37:26.716307881Z","level":"INFO","msg":"target check","service":"collector","target":"mongodb","up":true,"objects":3}
+{"time":"2026-12-07T04:37:41.707793918Z","level":"INFO","msg":"target check","service":"collector","target":"mysql","up":true,"objects":329}
+{"time":"2026-12-07T04:37:41.707841518Z","level":"INFO","msg":"target check","service":"collector","target":"mongodb","up":true,"objects":3}
+{"time":"2026-12-07T04:37:56.727221607Z","level":"INFO","msg":"target check","service":"collector","target":"mysql","up":true,"objects":329}
+{"time":"2026-12-07T04:37:56.727327907Z","level":"INFO","msg":"target check","service":"collector","target":"mongodb","up":true,"objects":3}

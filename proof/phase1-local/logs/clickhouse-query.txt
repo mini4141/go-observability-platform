@@ -1,0 +1,7 @@
+   ┌─service───┬─name────────────────────────┬───ms─┬─trace_id─────────────────────────┐
+1. │ sampleapp │ GET                         │ 2.33 │ 6266d945f3e15d4ba4f98511b8f96f3e │
+2. │ sampleapp │ GET /trigger                │ 2.59 │ 6266d945f3e15d4ba4f98511b8f96f3e │
+3. │ sampleapp │ sampleapp.call /v1/services │ 2.46 │ 6266d945f3e15d4ba4f98511b8f96f3e │
+4. │ api       │ postgres.query services     │ 1.36 │ 6266d945f3e15d4ba4f98511b8f96f3e │
+5. │ api       │ GET                         │ 1.47 │ 6266d945f3e15d4ba4f98511b8f96f3e │
+   └───────────┴─────────────────────────────┴──────┴──────────────────────────────────┘

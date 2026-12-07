@@ -1,0 +1,6 @@
+ID  NAME          ENV     LAST SEEN
+1   api           local   2026-12-07T04:37:17.641219Z
+29  itest         local   2026-12-07T04:36:32.133793Z
+2   sampleapp     local   2026-12-07T04:37:18.61821Z
+started RebuildIndex: workflow_id=RebuildIndex-1796618242 run_id=5fbbbfd0-3bbc-4a15-9a5d-05b4cb85bdab
+started BackupPostgres: workflow_id=BackupPostgres-1796618243 run_id=b7b219e8-c9b0-4fd2-9590-40cbf44dbcce

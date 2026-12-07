@@ -1,0 +1,6 @@
+=== RUN   TestClickHouseSpansRoundTrip
+--- PASS: TestClickHouseSpansRoundTrip (0.11s)
+=== RUN   TestPostgresServices
+--- PASS: TestPostgresServices (0.03s)
+PASS
+ok  	github.com/mini4141/go-observability-platform/tests	0.479s

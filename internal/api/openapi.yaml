@@ -1,0 +1,24 @@
+openapi: 3.0.3
+info:
+  title: Go Observability Platform API
+  version: 1.0.0
+paths:
+  /healthz:
+    get: {summary: Health check, responses: {"200": {description: ok}}}
+  /v1/services:
+    get: {summary: List monitored services, responses: {"200": {description: services}}}
+  /v1/traces/{id}:
+    get:
+      summary: Spans of one trace
+      parameters: [{name: id, in: path, required: true, schema: {type: string}}]
+      responses: {"200": {description: spans}, "404": {description: unknown trace}}
+  /v1/metrics:
+    get:
+      summary: Newest metric points
+      parameters: [{name: service, in: query, schema: {type: string}}]
+      responses: {"200": {description: metrics}}
+  /v1/workflows/{name}/start:
+    post:
+      summary: Start a Temporal maintenance workflow (BackupPostgres or RebuildIndex)
+      parameters: [{name: name, in: path, required: true, schema: {type: string}}]
+      responses: {"202": {description: started}, "404": {description: unknown workflow}}

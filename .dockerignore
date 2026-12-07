@@ -1,0 +1,6 @@
+.git
+.local
+proof
+node_modules
+infra
+tools

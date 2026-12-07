@@ -1,0 +1,7 @@
+--- python tools/py/svc_list.py
+ID  NAME          ENV     LAST SEEN
+1   api           local   2026-12-07T04:36:42.640094Z
+29  itest         local   2026-12-07T04:36:32.133793Z
+2   sampleapp     local   2026-12-07T04:36:38.608175Z
+--- node tools/ts/wf-start.ts BackupPostgres
+started BackupPostgres: workflow_id=BackupPostgres-1796618203 run_id=fe72dc0a-1384-492a-962d-9bef0816fdce
