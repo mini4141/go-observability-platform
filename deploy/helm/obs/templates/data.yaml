@@ -1,0 +1,82 @@
+# Third-party backends. Data lives in emptyDir: this is a short-lived showcase.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: clickhouse, labels: {app: clickhouse}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: clickhouse}}
+  template:
+    metadata: {labels: {app: clickhouse}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: clickhouse
+          image: clickhouse/clickhouse-server:24.8
+          env:
+            - {name: CLICKHOUSE_DB, value: obs}
+            - {name: CLICKHOUSE_USER, value: obs}
+            - name: CLICKHOUSE_PASSWORD
+              valueFrom: {secretKeyRef: {name: obs-secrets, key: CLICKHOUSE_PASSWORD}}
+          ports: [{containerPort: 9000}, {containerPort: 8123}]
+          readinessProbe: {tcpSocket: {port: 9000}, periodSeconds: 5}
+          resources: {requests: {cpu: 100m, memory: 400Mi}}
+          volumeMounts: [{name: data, mountPath: /var/lib/clickhouse}]
+      volumes: [{name: data, emptyDir: {sizeLimit: 2Gi}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: clickhouse}
+spec:
+  selector: {app: clickhouse}
+  ports: [{name: native, port: 9000}, {name: http, port: 8123}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: mysql, labels: {app: mysql}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: mysql}}
+  template:
+    metadata: {labels: {app: mysql}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: mysql
+          image: mysql:8.0
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom: {secretKeyRef: {name: obs-secrets, key: MYSQL_ROOT_PASSWORD}}
+          ports: [{containerPort: 3306}]
+          readinessProbe: {tcpSocket: {port: 3306}, periodSeconds: 5}
+          resources: {requests: {cpu: 50m, memory: 400Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: mysql}
+spec:
+  selector: {app: mysql}
+  ports: [{port: 3306}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: mongo, labels: {app: mongo}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: mongo}}
+  template:
+    metadata: {labels: {app: mongo}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: mongo
+          image: mongo:7
+          ports: [{containerPort: 27017}]
+          readinessProbe: {tcpSocket: {port: 27017}, periodSeconds: 5}
+          resources: {requests: {cpu: 50m, memory: 200Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: mongo}
+spec:
+  selector: {app: mongo}
+  ports: [{port: 27017}]

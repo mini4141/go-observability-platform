@@ -24,3 +24,4 @@ infra/lambda/*.zip
 kubeconfig*
 *.pem
 *.key
+deploy/helm/obs/files/

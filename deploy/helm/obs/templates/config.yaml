@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: obs-env}
+data:
+  CLICKHOUSE_ADDR: clickhouse:9000
+  CLICKHOUSE_DB: obs
+  CLICKHOUSE_USER: obs
+  TEMPORAL_ADDR: temporal:7233
+  OTEL_EXPORTER_OTLP_ENDPOINT: collector:4317
+  ENV: {{ .Values.env | quote }}
+  AWS_REGION: {{ .Values.region | quote }}
+  BACKUP_BUCKET: {{ .Values.backupBucket | quote }}
+  MONGO_URI: mongodb://mongo:27017
+---
+apiVersion: v1
+kind: Secret
+metadata: {name: obs-secrets}
+stringData:
+  CLICKHOUSE_PASSWORD: {{ .Values.passwords.clickhouse | quote }}
+  CH_PASSWORD: {{ .Values.passwords.clickhouse | quote }}
+  POSTGRES_DSN: "postgres://{{ .Values.db.user }}:{{ .Values.db.password }}@{{ .Values.db.host }}:5432/{{ .Values.db.name }}?sslmode=disable"
+  MYSQL_DSN: "root:{{ .Values.passwords.mysql }}@tcp(mysql:3306)/"
+  MYSQL_ROOT_PASSWORD: {{ .Values.passwords.mysql | quote }}
+  POSTGRES_PWD: {{ .Values.db.password | quote }}

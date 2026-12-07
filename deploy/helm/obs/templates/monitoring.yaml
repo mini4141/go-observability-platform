@@ -1,0 +1,85 @@
+# files/ is filled by scripts/deploy.sh from otel/ and grafana/ so the files stay single-sourced.
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: prometheus-config}
+data:
+  prometheus.yml: |
+{{ .Files.Get "files/prometheus.yml" | indent 4 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: prometheus, labels: {app: prometheus}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: prometheus}}
+  template:
+    metadata: {labels: {app: prometheus}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v2.55.1
+          ports: [{containerPort: 9090}]
+          resources: {requests: {cpu: 50m, memory: 128Mi}}
+          volumeMounts: [{name: config, mountPath: /etc/prometheus}]
+      volumes: [{name: config, configMap: {name: prometheus-config}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: prometheus}
+spec:
+  selector: {app: prometheus}
+  ports: [{port: 9090}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: grafana-provisioning}
+data:
+  datasources.yml: |
+{{ .Files.Get "files/datasources.yml" | indent 4 }}
+  dashboards.yml: |
+{{ .Files.Get "files/dashboards.yml" | indent 4 }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: grafana-dashboards}
+data:
+  obs.json: |
+{{ .Files.Get "files/obs.json" | indent 4 }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: grafana, labels: {app: grafana}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: grafana}}
+  template:
+    metadata: {labels: {app: grafana}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: grafana
+          image: grafana/grafana:11.3.0
+          env:
+            - {name: GF_INSTALL_PLUGINS, value: grafana-clickhouse-datasource}
+            - {name: GF_AUTH_ANONYMOUS_ENABLED, value: "true"}
+            - {name: GF_AUTH_ANONYMOUS_ORG_ROLE, value: Viewer}
+            - name: CH_PASSWORD
+              valueFrom: {secretKeyRef: {name: obs-secrets, key: CH_PASSWORD}}
+          ports: [{containerPort: 3000}]
+          readinessProbe: {httpGet: {path: /api/health, port: 3000}, periodSeconds: 5}
+          resources: {requests: {cpu: 100m, memory: 200Mi}}
+          volumeMounts:
+            - {name: prov, mountPath: /etc/grafana/provisioning/datasources/datasources.yml, subPath: datasources.yml}
+            - {name: prov, mountPath: /etc/grafana/provisioning/dashboards/dashboards.yml, subPath: dashboards.yml}
+            - {name: dash, mountPath: /var/lib/grafana/dashboards}
+      volumes:
+        - {name: prov, configMap: {name: grafana-provisioning}}
+        - {name: dash, configMap: {name: grafana-dashboards}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: grafana}
+spec:
+  selector: {app: grafana}
+  ports: [{port: 3000}]

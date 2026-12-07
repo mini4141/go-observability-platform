@@ -1,0 +1,20 @@
+image:
+  repository: ""
+  tag: dev
+env: cloud
+region: ap-southeast-2
+backupBucket: ""
+db:
+  host: ""
+  user: obs
+  name: obs
+  password: ""
+passwords:
+  clickhouse: ""
+  mysql: ""
+# The four Go services share one image; the command is the binary name.
+apps:
+  collector: {ports: [4317, 9464]}
+  api: {ports: [8080]}
+  worker: {ports: []}
+  sampleapp: {ports: [8081], env: {API_URL: "http://api:8080"}}

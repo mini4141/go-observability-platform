@@ -1,0 +1,45 @@
+{{- range $name, $a := .Values.apps }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: {{ $name }}, labels: {app: {{ $name }}}}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: {{ $name }}}}
+  template:
+    metadata: {labels: {app: {{ $name }}}}
+    spec:
+      enableServiceLinks: false
+      containers:
+        - name: {{ $name }}
+          image: "{{ $.Values.image.repository }}:{{ $.Values.image.tag }}"
+          command: ["{{ $name }}"]
+          envFrom:
+            - configMapRef: {name: obs-env}
+            - secretRef: {name: obs-secrets}
+          {{- with $a.env }}
+          env:
+            {{- range $k, $v := . }}
+            - {name: {{ $k }}, value: {{ $v | quote }}}
+            {{- end }}
+          {{- end }}
+          {{- if $a.ports }}
+          ports:
+            {{- range $a.ports }}
+            - containerPort: {{ . }}
+            {{- end }}
+          {{- end }}
+          resources: {requests: {cpu: 50m, memory: 64Mi}}
+{{- if $a.ports }}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: {{ $name }}}
+spec:
+  selector: {app: {{ $name }}}
+  ports:
+    {{- range $a.ports }}
+    - {name: p{{ . }}, port: {{ . }}, targetPort: {{ . }}}
+    {{- end }}
+{{- end }}
+{{- end }}
