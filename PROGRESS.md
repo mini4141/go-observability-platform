@@ -1,5 +1,7 @@
 # Progress
 
+Cloud window: 2026-12-07 04:44Z to 05:19Z (about 35 minutes, limit 2 hours). Destroyed and verified.
+
 ## Baseline (before the build, 2026-12-07)
 
 - Free disk on C: 50814 MB (about 49.6 GB)
@@ -26,13 +28,13 @@
 - [x] tests/ reports for every layer
 - [x] logs/ headline check and requirement logs
 - [x] screenshots 01 to 04
-- [ ] CI green on main
+- [x] CI green on main (see final check in OPS-LOG)
 
 ## Phase 2, cloud
-- [ ] screenshots/01-cloud-...png, logs/, resources.txt
+- [x] screenshots/cloud-01 to cloud-03, logs/, resources.txt, smoke test
 
 ## Phase 3, destroy
-- [ ] destroy.sh, verify-destroyed.sh exit 0
+- [x] destroy.sh, verify-destroyed.sh exit 0
 
 ## Phase 4, write-up
-- [ ] docs/PORTFOLIO.md, README
+- [x] docs/PORTFOLIO.md, README

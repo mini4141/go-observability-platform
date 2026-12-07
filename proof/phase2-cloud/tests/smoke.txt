@@ -1,0 +1,48 @@
+== trace through EKS
+trace id: f602c35692e2aa64d33b36d5f85a0cf4
+[
+    {
+        "trace_id": "f602c35692e2aa64d33b36d5f85a0cf4",
+        "span_id": "2a7eaece9a333ebd",
+        "parent_span_id": "bf22002e6623a5f1",
+        "service": "sampleapp",
+        "name": "GET",
+        "duration_ms": 3.741086,
+        "ts": "2026-12-07T05:03:45.623Z"
+    },
+    {
+        "trace_id": "f602c35692e2aa64d33b36d5f85a0cf4",
+        "span_id": "65250a13ad64fc08",
+        "parent_span_id": "",
+        "service": "sampleapp",
+        "name": "GET /trigger",
+        "duration_ms": 4.181795,
+        "ts": "2026-12-07T05:03:45.623Z"
+    },
+    {
+        "trace_id": "f602c35692e2aa64d33b36d5f85a0cf4",
+        "span_id": "bf22002e6623a5f1",
+        "parent_span_id": "65250a13ad64fc08",
+        "service": "sampleapp",
+        "name": "sampleapp.call /v1/services",
+        "duration_ms": 3.869061,
+        "ts": "2026-12-07T05:03:45.623Z"
+    },
+    {
+        "trace_id": "f602c35692e2aa64d33b36d5f85a0cf4",
+        "span_id": "4bafd58b300c300a",
+        "parent_span_id": "c6754893d27f868d",
+        "service": "api",
+        "name": "postgres.query services",
+        "duration_ms": 2.446718,
+        "ts": "2026-12-07T05:03:45.624Z"
+    },
+    {
+        "trace_id": "f602c35692e2aa64d33b36d5f85a0cf4",
+        "span_id": "c6754893d27f868d",
+PASS: trace f602c35692e2aa64d33b36d5f85a0cf4 returned by the API on EKS
+== workflow on EKS
+{"run_id":"d26fadb7-768a-4b56-9811-25c2b63e12ac","workflow_id":"BackupPostgres-1796619837"}
+
+== backup object in S3
+2026-12-07 12:03:58        224 services-20261207T050357Z.json

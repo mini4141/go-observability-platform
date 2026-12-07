@@ -1,0 +1,47 @@
+[
+    {
+        "trace_id": "a459e4fd4a8b5afc7fdc2ef4ff9fb319",
+        "span_id": "9c7f1f167621e201",
+        "parent_span_id": "1134825ae81a065e",
+        "service": "sampleapp",
+        "name": "GET",
+        "duration_ms": 3.880271,
+        "ts": "2026-12-07T05:04:50.455Z"
+    },
+    {
+        "trace_id": "a459e4fd4a8b5afc7fdc2ef4ff9fb319",
+        "span_id": "0d350b7deb881b1a",
+        "parent_span_id": "",
+        "service": "sampleapp",
+        "name": "GET /trigger",
+        "duration_ms": 4.04289,
+        "ts": "2026-12-07T05:04:50.455Z"
+    },
+    {
+        "trace_id": "a459e4fd4a8b5afc7fdc2ef4ff9fb319",
+        "span_id": "1134825ae81a065e",
+        "parent_span_id": "0d350b7deb881b1a",
+        "service": "sampleapp",
+        "name": "sampleapp.call /v1/services",
+        "duration_ms": 3.953201,
+        "ts": "2026-12-07T05:04:50.455Z"
+    },
+    {
+        "trace_id": "a459e4fd4a8b5afc7fdc2ef4ff9fb319",
+        "span_id": "1d33715956da8a6f",
+        "parent_span_id": "760f81dfa6e4c1f4",
+        "service": "api",
+        "name": "postgres.query services",
+        "duration_ms": 2.52446,
+        "ts": "2026-12-07T05:04:50.456Z"
+    },
+    {
+        "trace_id": "a459e4fd4a8b5afc7fdc2ef4ff9fb319",
+        "span_id": "760f81dfa6e4c1f4",
+        "parent_span_id": "9c7f1f167621e201",
+        "service": "api",
+        "name": "GET",
+        "duration_ms": 2.606895,
+        "ts": "2026-12-07T05:04:50.456Z"
+    }
+]

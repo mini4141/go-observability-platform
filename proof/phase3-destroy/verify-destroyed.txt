@@ -1,4 +1,4 @@
-verify-destroyed 2026-12-07T04:43:03Z
+verify-destroyed 2026-12-07T05:19:00Z
 ok    EKS clusters: none
 ok    RDS instances: none
 ok    ECR repositories: none

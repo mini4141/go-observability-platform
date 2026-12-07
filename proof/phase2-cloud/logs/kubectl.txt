@@ -1,0 +1,16 @@
+NAME                                                    STATUS   ROLES    AGE   VERSION               INTERNAL-IP     EXTERNAL-IP      OS-IMAGE                        KERNEL-VERSION                            CONTAINER-RUNTIME
+node/ip-172-31-12-183.ap-southeast-2.compute.internal   Ready    <none>   10m   v1.37.1-eks-9adbfea   <ip>   <ip>     Amazon Linux 2023.12.20261118   6.18.62-127.179.amzn2023.x86_64 (amd64)   containerd://2.3.7+unknown
+node/ip-172-31-36-1.ap-southeast-2.compute.internal     Ready    <none>   10m   v1.37.1-eks-9adbfea   <ip>     <ip>   Amazon Linux 2023.12.20261118   6.18.62-127.179.amzn2023.x86_64 (amd64)   containerd://2.3.7+unknown
+
+NAME                               READY   STATUS    RESTARTS       AGE    IP              NODE                                               NOMINATED NODE   READINESS GATES
+pod/api-665d4b5db-mfmmj            1/1     Running   3 (101s ago)   118s   <ip>    ip-172-31-36-1.ap-southeast-2.compute.internal     <none>           <none>
+pod/clickhouse-545bd9df57-8fmht    1/1     Running   0              118s   <ip>     ip-172-31-12-183.ap-southeast-2.compute.internal   <none>           <none>
+pod/collector-6b699cc9f7-wtl47     1/1     Running   3 (96s ago)    118s   <ip>    ip-172-31-12-183.ap-southeast-2.compute.internal   <none>           <none>
+pod/grafana-5d59bcf654-sgvtm       1/1     Running   0              118s   <ip>   ip-172-31-36-1.ap-southeast-2.compute.internal     <none>           <none>
+pod/mongo-78879449c-lwqkl          1/1     Running   0              118s   <ip>    ip-172-31-12-183.ap-southeast-2.compute.internal   <none>           <none>
+pod/mysql-5b498b899-hp5nc          1/1     Running   0              118s   <ip>     ip-172-31-36-1.ap-southeast-2.compute.internal     <none>           <none>
+pod/prometheus-64489b5688-kp75n    1/1     Running   0              118s   <ip>     ip-172-31-12-183.ap-southeast-2.compute.internal   <none>           <none>
+pod/sampleapp-6c9884b8fb-cx2tk     1/1     Running   0              118s   <ip>    ip-172-31-12-183.ap-southeast-2.compute.internal   <none>           <none>
+pod/temporal-69f5c68cfb-c4gbr      1/1     Running   0              118s   <ip>   ip-172-31-36-1.ap-southeast-2.compute.internal     <none>           <none>
+pod/temporal-ui-7c94cb49fd-czmx5   1/1     Running   0              118s   <ip>   ip-172-31-12-183.ap-southeast-2.compute.internal   <none>           <none>
+pod/worker-bd5cd987c-sstg8         1/1     Running   3 (96s ago)    118s   <ip>     ip-172-31-12-183.ap-southeast-2.compute.internal   <none>           <none>
