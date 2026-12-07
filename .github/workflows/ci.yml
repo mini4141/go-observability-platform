@@ -23,10 +23,26 @@ jobs:
           node-version: "24"
       - run: python -m py_compile tools/py/svc_list.py infra/lambda/handler.py
         if: hashFiles('infra/lambda/handler.py') != ''
-      - run: node --check tools/ts/wf-start.ts
+      - name: run both tools against a mock API
+        run: |
+          python tests/mock_api.py &
+          sleep 1
+          API_URL=http://127.0.0.1:18999 python tools/py/svc_list.py
+          API_URL=http://127.0.0.1:18999 node tools/ts/wf-start.ts BackupPostgres
   compose:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: docker compose config -q
       - run: docker compose build collector
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=infra init -backend=false -input=false && terraform -chdir=infra validate
+      - uses: azure/setup-helm@v4
+      - run: |
+          mkdir -p deploy/helm/obs/files
+          cp otel/prometheus.yml grafana/provisioning/datasources/datasources.yml grafana/provisioning/dashboards/dashboards.yml grafana/dashboards/obs.json deploy/helm/obs/files/
+          helm lint deploy/helm/obs --set image.repository=x --set db.host=h --set db.password=p --set passwords.clickhouse=c --set passwords.mysql=m

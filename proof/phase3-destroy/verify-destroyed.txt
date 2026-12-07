@@ -1,0 +1,15 @@
+verify-destroyed 2026-12-07T04:43:03Z
+ok    EKS clusters: none
+ok    RDS instances: none
+ok    ECR repositories: none
+ok    Lambda functions: none
+ok    S3 buckets: none
+ok    Load balancers (v2): none
+ok    Classic load balancers: none
+ok    EBS volumes: none
+ok    EC2 instances: none
+ok    NAT gateways: none
+ok    CloudWatch log groups: none
+ok    IAM roles: none
+-- tagging API (informational, the index can lag):
+RESULT: nothing billable left
